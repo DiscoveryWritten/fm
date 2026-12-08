@@ -54,4 +54,4 @@ runs the portable checks against the deployed text files (see
 ## Offline
 
 There's no service worker yet. The groundwork for one is in the notes workshop,
-`notes/study/fm/offline.md`.
+`notes/fm/study/offline.md`.

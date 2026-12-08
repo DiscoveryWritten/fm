@@ -15,9 +15,10 @@ confirmed by running the app in a browser, it says so.
 | [deployment.md](deployment.md) | What it takes to host the build on Cloudflare Pages |
 
 Studies live apart from these docs, in the notes workshop mounted at `notes/`
-(the `fm/main` branch of DiscoveryWritten/notes, which is private):
-`notes/study/fm/` holds the known issues, the editor's hard parts, and the
-offline groundwork. Experiments go in `notes/lab/fm/`. Run
+(the `fm` branch of DiscoveryWritten/notes, which is private):
+`notes/fm/study/` holds the known issues, the editor's hard parts, and the
+offline groundwork. Experiments go in `notes/fm/lab/`. Notes about another repo go in a root
+folder named after that repo, on the same branch; `notes/CONVENTIONS.md` has the rules. Run
 `git submodule update --init notes` after cloning to fetch it.
 
 ## One-screen mental model
