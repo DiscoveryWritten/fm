@@ -30,9 +30,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          # Games can live in their own repos, mounted under games/ as submodules.
-          submodules: recursive
+      # Games can live in their own repos, mounted under games/ as submodules.
+      # Only those are fetched: notes/ is a private workshop, not part of the build.
+      - name: Fetch game submodules
+        run: git submodule update --init --recursive -- games
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

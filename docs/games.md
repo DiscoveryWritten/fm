@@ -93,8 +93,9 @@ Then:
 
 - **Fresh clones** need `git clone --recurse-submodules`, or
   `git submodule update --init` after cloning.
-- **The GitHub Pages workflow** already checks out submodules. **Cloudflare
-  Pages** clones submodules too, but a private submodule needs access set up.
+- **The GitHub Pages workflow** checks out every submodule under `games/`
+  (and only those). **Cloudflare Pages** clones every submodule, so a private
+  one, including `notes/`, needs access set up.
 - **Several games** can sit side by side under `games/`, each a submodule. A
   deploy per game builds with its own `GAME=`.
 

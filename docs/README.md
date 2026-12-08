@@ -7,13 +7,18 @@ confirmed by running the app in a browser, it says so.
 | Doc | What it answers |
 | -- | -- |
 | [architecture.md](architecture.md) | How the app boots, how the three displays draw, how state and saves work, the full event catalog |
-| [editor.md](editor.md) | The DEV screen: editing game files in place with live reload, dev mode, touch, and the hard parts left for later |
+| [editor.md](editor.md) | The DEV screen: editing game files in place with live reload, dev mode, and touch |
 | [games.md](games.md) | What a game folder is, `game.txt`, building a chosen game, moving a game into its own repo as a submodule, and where runtime content sources plug in |
 | [file-formats.md](file-formats.md) | The exact grammar of every hand-edited text file in a game, including the gotchas the regexes impose |
 | [weather-zones.md](weather-zones.md) | How overlay zones are loaded, chosen, rolled and drawn, and why nesting order is not reliably honored |
-| [known-issues.md](known-issues.md) | Everything found broken or fragile, ranked, with evidence |
 | [testing.md](testing.md) | How to run the tests, what they cover, and how to use them when changing things |
-| [deployment.md](deployment.md) | What it takes to host the build on Cloudflare Pages and later cache it offline |
+| [deployment.md](deployment.md) | What it takes to host the build on Cloudflare Pages |
+
+Studies live apart from these docs, in the notes workshop mounted at `notes/`
+(the `fm/main` branch of DiscoveryWritten/notes, which is private):
+`notes/study/fm/` holds the known issues, the editor's hard parts, and the
+offline groundwork. Experiments go in `notes/lab/fm/`. Run
+`git submodule update --init notes` after cloning to fetch it.
 
 ## One-screen mental model
 
