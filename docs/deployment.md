@@ -3,8 +3,9 @@
 ## Current setup
 
 - `.github/workflows/jekyll-gh-pages.yml` builds on pushes to `main` and
-  publishes `dist/` to GitHub Pages. It checks out submodules, for games
-  mounted from their own repos (see [games.md](games.md)).
+  publishes `dist/` to GitHub Pages. It checks out the submodules under
+  `games/`, for games mounted from their own repos (see [games.md](games.md)),
+  and skips `notes/`, which is private and not part of the build.
 - `public/CNAME` pins the custom domain `fm.discoverywritten.com`.
 - `vite.config.js` sets `base: '/'`.
 
@@ -37,7 +38,11 @@ Things that matter:
 3. **`public/CNAME`** is harmless on Cloudflare (it's served as a static
    file), but it's GitHub-Pages-specific. Leave it or drop it depending on
    whether GitHub Pages stays live.
-4. **Filenames with spaces** (`Terra Montans.txt`) are fetched URL-encoded
+4. **The `notes/` submodule is private.** Pages clones submodules and has no
+   access to it, so the clone fails. Before connecting the repo, either give
+   Pages access to DiscoveryWritten/notes or build from a workflow that skips
+   it, the way the GitHub Pages workflow does.
+5. **Filenames with spaces** (`Terra Montans.txt`) are fetched URL-encoded
    (`%20`). Cloudflare serves them fine.
 
 ## Self-test page
@@ -46,22 +51,7 @@ The build has a second page, `dist/tests/index.html`, served at `/tests/`. It
 runs the portable checks against the deployed text files (see
 [testing.md](testing.md)). It's about 22 KB, and the game never loads it.
 
-## Offline (service worker) groundwork
+## Offline
 
-There's no service worker yet. Notes for building one:
-
-- **Everything the game needs is static:** `index.html`, `assets/*`, the
-  font, and the game under `game/`. None of these fetches carry credentials.
-- **The file list exists:** `virtual:content-manifest` (a plugin in
-  `vite.config.js`) lists every game text file. The `/tests/` page already
-  uses it, and a service worker can precache from it.
-- **One seam for every game file:** `readText()` in `src/content.js`, with
-  its list of sources. An offline copy can be a source in front of the
-  network, instead of intercepting fetches in a service worker.
-- **Leave the model out of the precache.** When it returns, use a separate
-  on-demand cache.
-- **Keep text files network-first or stale-while-revalidate.** (The network
-  source already asks with `cache: 'no-cache'`, so the browser revalidates
-  each file.) The authoring
-  loop is "edit a text file, reload", and cache-first would make edits look
-  like they didn't take.
+There's no service worker yet. The groundwork for one is in the notes workshop,
+`notes/study/fm/offline.md`.

@@ -2,8 +2,8 @@
 
 The first cut of editing a game from inside it, on a phone or a desktop. The
 test it's built to pass: **can every file in the game be edited where it is,
-and the change seen without starting over?** Today it can, as text. Below that
-are the hard parts this cut stepped around, and what makes each one hard.
+and the change seen without starting over?** Today it can, as text. The hard parts this cut
+stepped around are in the notes workshop (see the end of this page).
 
 ## What there is
 
@@ -95,90 +95,9 @@ coordinate is all there is to hit. Every screen names itself (`stats`,
 coordinates, using `filesAt()` in `src/world.js`. On the phone only the
 screen in the main slot takes taps; the pinned one stays a button.
 
-## Hard parts, and what makes them hard
+## Hard parts
 
-These were left alone on purpose. Each says what's in the way, so a rewrite
-can aim at it.
-
-### Touching anything but the map
-
-A tap gives a cell. The world can say what's at a cell because the map is the
-data. The other screens can't: what's drawn is assembled from many layers
-(the status screen alone stacks equipment, rings and the log, each building
-padded screen-sized buffers inside hooks), and nothing records which file,
-line or item a cell came from.
-
-**What would fix it:** views that return, next to their buffers, the regions
-they drew and what each one is (`{at, size, ref}`). The pure views (`drawLog`,
-`drawList`, `drawText`) can do it today. `DisplayStats` and
-`useDisplayEquipable` would need to become views first. That's the same
-work as drawing buffers anywhere, at any size, so it's worth doing once for
-both.
-
-### Color
-
-Every color is its own layer: a `Screen` of `width × height` cells, each a
-DOM node. Rarity colors are flattened to one layer per rarity, and stat
-highlights add a layer per stat. Arbitrary color in a menu is possible (it's
-how highlights work), but each new color costs a full grid of nodes, so it's
-spent sparingly. A renderer that draws a cell once, with its color, would
-remove the cost and the reason to flatten.
-
-### Painting more than one cell at a time
-
-Painting is one tap, one cell. Dragging a line, filling an area, or
-stamping a block would need the screen to report a drag across cells, not
-just taps, and the undo to group them. Painting over an NPC's or a door's
-cell changes the art, but the object is still declared at that spot in the
-spec lines below `---`. Moving or adding objects means editing those lines,
-which is the next step after painting.
-
-### Editing big, schemaless values
-
-Things like an NPC's equipment lines or a shop's stock are rows and choices,
-and fit the DEV menu. Free text (dialogue) fits the textarea. A value with no
-shape doesn't fit either, and wants a contact sheet on the main screen.
-There's no such view yet.
-
-### Live reload doesn't reach everything
-
-- An NPC's menu that's **already open** keeps its old text until you bump
-  them again: `DisplayMenu` only refreshes when its target's coordinates
-  change (its own `fixme`).
-- **Item icons in the menu** reload when the menu's page changes, not on an
-  edit.
-- `game.txt`'s **Start** and **Log** only matter to a new game.
-- A world edit that moves walls can leave you standing in one. That's
-  allowed: dev mode balances upright, it doesn't promise a valid game.
-
-### Game state when jumping in
-
-**Jump here** moves you, but you arrive as you are: your items, your stats,
-what you've done. Jumping into the middle of a story implies state the jump
-doesn't set. Two ways to get there, not chosen yet:
-
-- **A debug room**: a world of doors and chests that set things up.
-- **Named states**: saves made in dev mode on purpose, kept as files in the
-  game, to load from DEV.
-
-Either way, it's the same question as **how progression is modeled** (which
-NPCs are where, and when). The game puts every NPC in one world today. The
-engine shouldn't pick the format for everyone. A game could split by world
-files, by an attribute on map lines, or by flags that NPCs check.
-
-### Getting edits out
-
-**Download** saves one file. There's no bulk export yet. A zip needs code
-the engine doesn't have. The Web Share API can hand several files to the
-phone's share sheet, which is the likely next step. Pushing to the game's
-repo is the memory tool's job, later.
-
-### Offline and big files
-
-Edits survive offline, but the deployed files and the app itself still come
-from the network (`no-cache`). A service worker could precache them from the
-manifest, which already lists every file. **Import** keeps a big file
-(like the classifier model, over Pages' 25 MiB limit) in IndexedDB after one
-pick. Nothing reads Blobs as anything but text yet: a `readBlob` beside
-`readText` would. Browsers may evict storage under pressure unless the page
-asks with `navigator.storage.persist()`.
+What this cut stepped around on purpose (touching anything but the map, color, painting
+more than one cell, big schemaless values, live reload's gaps, game state when jumping in,
+getting edits out, offline and big files) is written up in the notes workshop:
+`notes/study/fm/editor-hard-parts.md` and `notes/study/fm/offline.md`.

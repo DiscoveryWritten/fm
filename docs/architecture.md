@@ -307,7 +307,7 @@ All of these are dispatched on `window`.
 | `interaction` | usePosition (move → `null`), DisplayWorld (bump, ambient reaction), DisplayMenu (cancel → `null`) | App → `interaction` state | hydrated interaction or `null` |
 | `destination` | usePosition (double bump), door `Open` / world `Enter` menu items | App | `{destination: [r,c], dataFile?}` |
 | `Fight` | NPC `Fight` menu item | App → `battle` | the parsed Fight action |
-| `Sheathe` | **nothing** (see known issues) | App → `battle = null` | |
+| `Sheathe` | **nothing** (see `notes/study/fm/known-issues.md`) | App → `battle = null` | |
 | `Wait` | ambient menu | useLocation → NPC tick | |
 | `Ambient` | ambient `Shout`/`Hide` | DisplayWorld → reactive `?Name` | `{name}` |
 | `Save` | NPC `Save` item | every `useSave` | menu item (`slot` optional) |

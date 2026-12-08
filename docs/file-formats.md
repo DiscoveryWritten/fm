@@ -146,12 +146,12 @@ evaluated with `new Function`, and the scope is:
 | *anything* (e.g. `Look`, `Greet`) | Text-only menu item. Dispatches nothing. |
 | `?Name` | Hidden reaction. When the ambient menu dispatches `Ambient{name: 'Name'}`, this NPC's section auto-opens. Today that's `Shout` or `Hide`. |
 | `Save` | Menu item. Dispatches `Save`, and its text is the NPC's line. |
-| `Load` | Meant to list save slots. Currently broken (see known issues). |
+| `Load` | Meant to list save slots. Currently broken (see `notes/study/fm/known-issues.md`). |
 | `Buy` | One equipment line per item (format below). Items you already own are hidden. |
 | `Sell` | Comma list of equipment kinds this NPC buys, e.g. `weapon,body`. |
 | `Fight` | Line 1: `hp:N,spd:N`. Line 2: `damage:strategy,…` breakpoints (e.g. `0:idle,1:attack,4:enrage`; a final `die` is added automatically). Remaining lines: the NPC's equipment. Only `idle` is implemented as a strategy. |
 
-Every NPC also gets an invisible `Harm` entry. See known issues.
+Every NPC also gets an invisible `Harm` entry. See `notes/study/fm/known-issues.md`.
 
 ### Stat markup in dialogue
 

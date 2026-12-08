@@ -2,7 +2,7 @@
 
 Write games with save/load with just some text files.
 
-A nostalgic romp through TI-83 Plus UI and a classifier model binding for open-ended gameplay.  Play via localstorage on [https://fm.discoverywritten.com](https://fm.discoverywritten.com).
+A nostalgic romp through TI-83 Plus UI and a classifier model binding for open-ended gameplay.  Play via localstorage on [https://fm.discoverywritten.com](https://fm.discoverywritten.com), or from its page on [discoverywritten.com](https://discoverywritten.com/fm.html).
 
 ## About
 
@@ -105,7 +105,7 @@ Still tweaking things but the working examples are the templates I expand.
   
 ### Developer docs
 
-See [docs/](docs/README.md) for the architecture, the exact grammar of every text file, how games are laid out (and can live in their own repos), testing, the weather/zone internals, known issues, and deployment notes.
+See [docs/](docs/README.md) for the architecture, the exact grammar of every text file, how games are laid out (and can live in their own repos), testing, the weather/zone internals, and deployment notes. Known issues, ideas, and other working notes live in the `notes/` submodule (a private workshop).
 
 ## Who?
 
