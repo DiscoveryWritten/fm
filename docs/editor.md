@@ -100,4 +100,4 @@ screen in the main slot takes taps; the pinned one stays a button.
 What this cut stepped around on purpose (touching anything but the map, color, painting
 more than one cell, big schemaless values, live reload's gaps, game state when jumping in,
 getting edits out, offline and big files) is written up in the notes workshop:
-`notes/study/fm/editor-hard-parts.md` and `notes/study/fm/offline.md`.
+`notes/fm/study/editor-hard-parts.md` and `notes/fm/study/offline.md`.
